@@ -6,6 +6,10 @@ dist/
 .env
 .env.*
 !.env.example
+!.dev.vars.example
 test-results/
 playwright-report/
 *.log
+wrangler.deploy.jsonc
+.deploy-secrets.tmp.json
+SETUP_CODE.txt

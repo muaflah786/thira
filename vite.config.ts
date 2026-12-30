@@ -8,7 +8,11 @@ function ffmpegParts(): Plugin {
     name: 'ffmpeg-parts',
     apply: 'build',
     closeBundle() {
-      const src = 'node_modules/@ffmpeg/core/dist/esm/', out = 'dist/ffmpeg/', wasm = readFileSync(src + 'ffmpeg-core.wasm'), size = 16 * 1048576, n = Math.ceil(wasm.length / size);
+      const src = 'node_modules/@ffmpeg/core/dist/esm/',
+        out = 'dist/ffmpeg/',
+        wasm = readFileSync(src + 'ffmpeg-core.wasm'),
+        size = 16 * 1048576,
+        n = Math.ceil(wasm.length / size);
       mkdirSync(out, { recursive: true });
       writeFileSync(out + 'ffmpeg-core.js', readFileSync(src + 'ffmpeg-core.js'));
       for (let i = 0; i < n; i++) writeFileSync(`${out}core.${i}.bin`, wasm.subarray(i * size, (i + 1) * size));

@@ -1,0 +1,12 @@
+{
+  "name": "Thira",
+  "short_name": "Thira",
+  "description": "Plan, publish, measure and automate your social media.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#10241f",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "share_target": { "action": "/compose", "method": "GET", "params": { "title": "title", "text": "text", "url": "url" } },
+  "shortcuts": [{ "name": "New post", "url": "/compose" }, { "name": "Planner", "url": "/planner" }]
+}

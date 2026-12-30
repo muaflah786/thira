@@ -1,0 +1,49 @@
+{
+  "name": "thira",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Self-hosted social media management: plan, publish, measure and automate from one workspace.",
+  "scripts": {
+    "dev": "npm run build:web && npm run db:local && wrangler dev -c wrangler.dev.jsonc --port 8787",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "typecheck": "tsc --noEmit",
+    "db:local": "wrangler d1 migrations apply thira --local -c wrangler.dev.jsonc",
+    "db:remote": "wrangler d1 migrations apply thira --remote",
+    "test": "vitest run --project unit",
+    "test:api": "vitest run --project api",
+    "test:e2e": "playwright test",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@ffmpeg/ffmpeg": "^0.13.0",
+    "@ffmpeg/util": "^0.13.0",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "hono": "^5.0.7",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.97.0",
+    "papaparse": "^5.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "wouter": "^3.13.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "@ffmpeg/core": "^0.13.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

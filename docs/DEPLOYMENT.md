@@ -12,6 +12,8 @@ You need Node 22 or newer and a free Cloudflare account. No payment card is need
    npx wrangler login
    ```
 
+   Run it inside the `thira` folder. Signing in on the Cloudflare website is not enough: click **Allow** on the page that opens, and wait for "Successfully logged in".
+
 3. Deploy:
 
    ```bash
@@ -24,6 +26,7 @@ You need Node 22 or newer and a free Cloudflare account. No payment card is need
 
 ## After the first deployment
 
+- **Wait about 15 minutes.** Cloudflare can need that long to start a new every-minute schedule.
 - **Keep `SETUP_CODE.txt` private.** Anyone with the code can create an account on your server. To disable it, run `npx wrangler secret put SETUP_CODE -c wrangler.deploy.jsonc` and enter a new random value.
 - **Do not replace `MASTER_KEY`.** All connected accounts would have to be connected again. Cloudflare does not show it again after it is set.
 - **Your own domain:** add it in the Cloudflare dashboard under the Worker's **Domains**. Then set `APP_URL` with `npx wrangler secret put APP_URL -c wrangler.deploy.jsonc`, and update the redirect address in each developer app.

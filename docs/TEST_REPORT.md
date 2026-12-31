@@ -51,4 +51,20 @@ Temporary fault with one final post, lost answer from a network with safe repeat
 - Video tools have no automated test.
 - Workers AI, Claude and Ollama were not called; the AI tests use a local server.
 - Firefox, Safari, screen readers and heavy load.
-- The live address: Thira is not deployed yet, because that needs the owner to sign in to Cloudflare.
+
+## Live deployment check, 1 January 2027
+
+Run against a real installation on Cloudflare's free plan, without creating an account.
+
+| Check | Result |
+| --- | --- |
+| Health and database | Passed |
+| Password check for an unknown address (600,000 rounds) | Correct refusal in 0.6 s, so the free CPU limit is enough |
+| Sign-up without the setup code | Refused |
+| Request from another website | Refused |
+| Private API and MCP without sign-in | Refused |
+| Unknown media, link page and short link | 404 |
+| Security headers, deep links, sign-up page in a browser | Passed, no console errors |
+| Scheduler | Passed. The first run came about 10 minutes after deployment; after that a temporary test job was picked up within a minute |
+
+Signing in, uploading and publishing on the live installation were not tested.

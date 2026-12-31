@@ -21,7 +21,7 @@ One engineer agent did the work in sequence. "Agent" names the role for each tas
 | 15 | Security review | Done | High | 3 to 13 | Security | Pass | [Test report](TEST_REPORT.md) |
 | 16 | Documentation and CI | Done | High | all | Documentation | n/a | `docs/`, `.github/workflows/ci.yml` |
 | 17 | Publish the source | Done | High | 16 | Release | n/a | GitHub repository |
-| 18 | Live deployment | Waiting for the owner's Cloudflare sign-in | High | 17 | Release | Not run | [Steps](DEPLOYMENT.md) |
+| 18 | Live deployment | Done | High | 17 | Release | Pass | [Live check](TEST_REPORT.md#live-deployment-check-1-january-2027) |
 | 19 | Connect and check live network accounts | Waiting for the owner's accounts | High | 18 | Integrations | Not run | |
 
 ## Next

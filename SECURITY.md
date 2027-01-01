@@ -21,5 +21,5 @@ Fixes go to the latest release and to `main`.
 ## What you need to do
 
 - Keep `SETUP_CODE.txt`, `.env` and `.dev.vars` private. Git ignores them.
-- Keep the `MASTER_KEY` secret. Without it, connected accounts must be connected again.
+- Never change or lose the `MASTER_KEY` secret. It also protects passwords: without it, nobody can sign in and every network must be connected again.
 - Never set `ALLOW_PRIVATE_HOSTS` on a public installation. It is for tests on your own computer.

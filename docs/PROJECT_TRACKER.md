@@ -8,8 +8,8 @@ One engineer agent did the work in sequence. "Agent" names the role for each tas
 | 2 | Architecture, database, API design | Done | High | 1 | Architect | n/a | [Architecture](ARCHITECTURE.md), [schema](DATABASE_SCHEMA.md) |
 | 3 | Sign-in, workspaces, roles, account limits | Done | High | 2 | Backend | Pass | `tests/api/app.test.ts` |
 | 4 | Publishing engine: jobs, retries, unknown results | Done | High | 2 | Backend | Pass | `tests/api/publishing.test.ts` |
-| 5 | 14 network adapters | Done; not yet run on live accounts | High | 4 | Integrations | Pass for Bluesky, Discord, YouTube, Instagram against a local server; the rest have no protocol test | [Integrations](INTEGRATIONS.md) |
-| 6 | Media storage, image and video tools | Done | High | 2 | Backend, frontend | Upload and use tested; video tools not covered by automated tests | `web/src/ffmpeg.ts` |
+| 5 | 14 network adapters | Done; not yet run on live accounts | High | 4 | Integrations | Pass for all 14 against a local server; `tests/api/networks.test.ts`, `publishing.test.ts` | [Integrations](INTEGRATIONS.md) |
+| 6 | Media storage, image and video tools | Done | High | 2 | Backend, frontend | Pass | `tests/e2e/video.spec.ts` |
 | 7 | Overview, planner, composer, content, publish | Done | High | 3, 4 | Frontend | Pass | `tests/e2e/journey.spec.ts` |
 | 8 | Analytics, competitors, reports | Done | High | 5 | Analytics | Pass | Browser test 6 |
 | 9 | Inbox | Done, without direct messages | Medium | 5 | Backend | Pass | Browser test 9 |
@@ -27,7 +27,6 @@ One engineer agent did the work in sequence. "Agent" names the role for each tas
 ## Next
 
 1. Test every adapter with a live account.
-2. Protocol tests for the ten networks that have none.
-3. Several publish lanes at once.
-4. Email notifications and scheduled reports.
-5. Direct messages where the networks allow them.
+2. Several publish lanes at once.
+3. Email notifications and scheduled reports.
+4. Direct messages where the networks allow them.

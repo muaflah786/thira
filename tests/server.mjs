@@ -55,7 +55,7 @@ export async function boot({ port, dport, dir: name }) {
         '--var',
         `APP_URL:http://127.0.0.1:${port}`,
       ],
-      { env, stdio: ['ignore', 'pipe', 'pipe'] },
+      { env, stdio: ['ignore', 'pipe', 'pipe'], detached: process.platform !== 'win32' },
     );
     p.stdout.on('data', (d) => (log += d));
     p.stderr.on('data', (d) => (log += d));
@@ -81,8 +81,14 @@ export async function boot({ port, dport, dir: name }) {
       } catch {
         /* already gone */
       }
-    } else p.kill('SIGKILL');
+    } else
+      try {
+        process.kill(-p.pid, 'SIGKILL'); // the whole group: the launcher, Wrangler and the runtime
+      } catch {
+        /* already gone */
+      }
   };
+  process.once('exit', kill);
   return {
     log: () => log,
     /** Stops the server the hard way, as a crash would, and starts it again on the same data. */

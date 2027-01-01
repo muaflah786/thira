@@ -21,7 +21,7 @@ Thira uses only official APIs. "After approval" means that the network must firs
 
 No network has direct messages in Thira yet. Where a network cannot publish a certain format, use the manual workflow: Thira keeps the text and media ready, reminds you, and you confirm after posting.
 
-**What was tested:** Bluesky, Discord, YouTube and Instagram ran against a local server that follows their protocol, including sign-in for YouTube and Instagram. The other adapters follow the official documentation. **None has been run against a live network account yet,** because that needs your own accounts and developer apps. Use **Integrations → More → Diagnose** after connecting.
+**What was tested:** all 14 adapters ran against a local server that follows each network’s documented protocol, including sign-in. That server was written from the documentation, so it cannot show where a network behaves differently in practice. **None has been run against a live network account yet,** because that needs your own accounts and developer apps. Use **Integrations → More → Diagnose** after connecting.
 
 Before you start, open **Integrations** in Thira to see the redirect address. It is `https://YOUR-ADDRESS/api/oauth/callback`.
 

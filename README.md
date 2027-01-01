@@ -1,10 +1,15 @@
 <p align="center"><img src="web/public/icon.svg" width="72" alt=""></p>
 <h1 align="center">Thira</h1>
 <p align="center">Plan, publish, measure and automate your social media from one place that you own.</p>
+<p align="center">
+  <a href="https://github.com/muaflah786/thira/actions/workflows/ci.yml"><img src="https://github.com/muaflah786/thira/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/muaflah786/thira/releases"><img src="https://img.shields.io/github/v/release/muaflah786/thira" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="MIT licence"></a>
+</p>
 
 ![Overview with the week ahead and key figures](docs/screenshots/overview.png)
 
-Thira (തിര, Malayalam for "wave") is an open-source social media workspace. It runs on Cloudflare's free plan, so there is no server to rent.
+Thira (തിര, Malayalam for "wave") is an open-source social media workspace. It runs on Cloudflare's free plan, so there is no server to rent. Each person or team runs their own copy, and the accounts and data stay in it.
 
 ## What it does
 
@@ -38,9 +43,11 @@ Several networks show posts publicly only after they approve your app, and X cha
 
 ## Run it on your computer
 
-You need Node 22 or newer.
+You need Git and Node 22 or newer.
 
 ```bash
+git clone https://github.com/muaflah786/thira.git
+cd thira
 npm ci
 npm run dev
 ```
@@ -53,6 +60,8 @@ Open <http://localhost:8787>. On Windows, use a folder with a short path.
 npx wrangler login
 npm run deploy
 ```
+
+The command creates the database, sets the secrets and prints your address. It also writes a setup code on your computer, which you need for the first account.
 
 [Full deployment steps](docs/DEPLOYMENT.md)
 
@@ -70,7 +79,7 @@ Direct messages, email notifications, ads, website analytics, company pages on L
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_SCHEMA.md) · [API and MCP](docs/API_DESIGN.md) · [Integrations](docs/INTEGRATIONS.md) · [Decisions](docs/TECHNICAL_DECISIONS.md) · [Research](docs/GITHUB_RESEARCH.md) · [Tests](docs/TEST_REPORT.md) · [Tracker](docs/PROJECT_TRACKER.md) · [Contributing](CONTRIBUTING.md)
+[Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_SCHEMA.md) · [API and MCP](docs/API_DESIGN.md) · [Integrations](docs/INTEGRATIONS.md) · [Decisions](docs/TECHNICAL_DECISIONS.md) · [Research](docs/GITHUB_RESEARCH.md) · [Tests](docs/TEST_REPORT.md) · [Tracker](docs/PROJECT_TRACKER.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Licence
 

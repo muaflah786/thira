@@ -55,7 +55,7 @@ export async function processVideo(src: Blob, j: VideoJob, onProgress: (p: numbe
     await f.writeFile('in', await fetchFile(src));
     const vf = [
       j.ratio && `crop='min(iw,ih*${j.ratio})':'min(ih,iw/${j.ratio})'`,
-      j.height ? `scale=-2:'min(${j.height},ih)'` : "scale='trunc(iw/2)*2':'trunc(ih/2)*2'",
+      j.height ? `scale=-2:'trunc(min(${j.height},ih)/2)*2'` : "scale='trunc(iw/2)*2':'trunc(ih/2)*2'",
       j.speed !== 1 && `setpts=PTS/${j.speed}`,
     ]
       .filter(Boolean)

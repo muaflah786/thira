@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/muaflah786/thira/security/advisories/new
+    about: Private report. Please do not use a public issue.

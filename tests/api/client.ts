@@ -64,6 +64,15 @@ export async function start(n: number) {
     async discord() {
       return this.ok('POST', '/accounts/connect', { platform: 'discord', fields: { url: 'https://discord.com/api/webhooks/123/abc' } });
     }
+    /** The complete sign-in: developer app, redirect, callback. */
+    async oauth(platform: string, extra: Record<string, string> = {}) {
+      await this.ok('PUT', `/integrations/${platform}/app`, { clientId: 'cid', secret: 'sec', extra });
+      const { url } = await this.ok('POST', `/oauth/${platform}/start`, {});
+      const r = await this.raw('GET', `/api/oauth/callback?code=good&state=${new URL(url).searchParams.get('state')}`),
+        to = r.headers.get('location') ?? '';
+      if (!to.includes('connected=')) throw new Error(platform + ' did not connect: ' + decodeURIComponent(to));
+      return (await this.ok('GET', '/accounts')).find((a: any) => a.platform === platform);
+    }
     async post(accounts: any[], x: any = {}) {
       return this.ok('POST', '/posts', {
         body: 'Hello from the test',
@@ -108,7 +117,19 @@ export async function start(n: number) {
     }
     throw new Error('Timed out waiting');
   };
-  return { B, D, User, dbl, set, reset, wait, stop: s.stop, log: s.log, tick: () => fetch(`${B}/cdn-cgi/handler/scheduled`) };
+  return {
+    B,
+    D,
+    User,
+    dbl,
+    set,
+    reset,
+    wait,
+    stop: s.stop,
+    crash: s.crash,
+    log: s.log,
+    tick: () => fetch(`${B}/cdn-cgi/handler/scheduled`),
+  };
 }
 export const jpeg = (n: number, seed = 1) => {
   const b = new Uint8Array(n);

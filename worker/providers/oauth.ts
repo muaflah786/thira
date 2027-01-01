@@ -1,5 +1,5 @@
 // Networks that need a developer app. Scopes and endpoints follow each platform's current documentation.
-import { Provider, ProviderError, Profile, json, raw, qs, num, soft, Ctx, PubCtx, MediaRow, RemotePost, Metrics } from './types';
+import { Provider, ProviderError, Profile, json, raw, host, qs, num, soft, Ctx, PubCtx, MediaRow, RemotePost, Metrics } from './types';
 import type { Env } from '../lib';
 const later = (s?: number) => (s ? Date.now() + s * 1000 : undefined);
 const std =
@@ -717,6 +717,8 @@ export const threads: Provider = {
   },
   async reply(c, ref, text) {
     const k = await th(c, `${c.account.remote_id}/threads`, { form: { media_type: 'TEXT', text, reply_to_id: ref.id } });
+    for (let i = 0; i < 10 && (await th(c, `${k.id}?fields=status`)).status === 'IN_PROGRESS'; i++)
+      await new Promise((r) => setTimeout(r, 1000));
     return { id: (await th(c, `${c.account.remote_id}/threads_publish`, { form: { creation_id: k.id } })).id };
   },
 };
@@ -724,19 +726,23 @@ export const threads: Provider = {
 // ---------------------------------------------------------------- TikTok
 const TT = 'https://open.tiktokapis.com/v2';
 const tt = async (c: { env: Env; creds: any }, p: string, body?: any) => {
-  const r = await json(c.env, `${TT}/${p}`, {
-    token: c.creds.access,
-    method: body ? 'POST' : 'GET',
-    body,
-    headers: { 'content-type': 'application/json; charset=UTF-8' },
-  });
+  const t = await (
+      await raw(c.env, `${TT}/${p}`, {
+        method: body ? 'POST' : 'GET',
+        body: body && JSON.stringify(body),
+        headers: { authorization: 'Bearer ' + c.creds.access, 'content-type': 'application/json; charset=UTF-8' },
+      })
+    ).text(),
+    r = JSON.parse(t);
   if (r.error && r.error.code !== 'ok')
     throw new ProviderError(
       /token/.test(r.error.code) ? 'auth' : /rate|spam/.test(r.error.code) ? 'rate' : 'invalid',
       r.error.message || r.error.code,
       3600,
     );
-  return r.data;
+  // Post ids are 64-bit numbers, which JSON.parse would round to a different post.
+  const pid = /"publicaly_available_post_id"\s*:\s*\[\s*"?(\d+)/.exec(t)?.[1];
+  return pid ? { ...r.data, post_id: pid } : r.data;
 };
 export const tiktok: Provider = {
   oauth: {
@@ -800,12 +806,16 @@ export const tiktok: Provider = {
       const a = st.n * st.size,
         b = st.n === st.count - 1 ? m.size - 1 : a + st.size - 1;
       if (st.n === st.count - 1) await c.commit();
-      const r = await raw(c.env, st.up, {
+      const r = await fetch(host(c.env, st.up), {
         method: 'PUT',
         headers: { 'content-type': m.mime, 'content-range': `bytes ${a}-${b}/${m.size}` },
         body: await new Response(await c.read(m, a, b)).arrayBuffer(),
-      });
-      await r.body?.cancel();
+        signal: AbortSignal.timeout(120000),
+      }).catch(() => null);
+      await r?.body?.cancel();
+      // 416 means TikTok already holds this part: an earlier attempt delivered it, but the answer was lost.
+      if (!r?.ok && r?.status !== 416)
+        throw new ProviderError(!r || r.status >= 500 ? 'transient' : 'invalid', 'The video could not be uploaded to TikTok.');
       st.n++;
       await c.save();
     }
@@ -817,7 +827,7 @@ export const tiktok: Provider = {
       await c.save();
       return { wait: 15 };
     }
-    const vid = s.publicaly_available_post_id?.[0];
+    const vid = s.post_id;
     return {
       done: {
         id: String(vid ?? st.pid),

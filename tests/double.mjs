@@ -1,6 +1,7 @@
 // A local double that speaks the real wire protocols of several platforms, with fault injection.
 // Used only by the automated tests. It never runs in, or ships with, the deployed app.
 import http from 'node:http';
+import { freshNetworks, networks } from './networks.mjs';
 export function startDouble(port) {
   const S = {
     reset() {
@@ -18,6 +19,8 @@ export function startDouble(port) {
         notifications: [],
         tokens: 0,
         refreshes: 0,
+        stall: 0,
+        net: freshNetworks(),
       });
     },
   };
@@ -65,6 +68,15 @@ export function startDouble(port) {
       }
       return send(f[1].status, f[1].body ?? { message: 'injected fault' }, f[1].headers ?? {});
     }
+    const answer = await networks({ q, u, p, buf, N: S.net, port });
+    if (answer) {
+      if (f && f[1].after) {
+        f[1].times--;
+        q.socket.destroy();
+        return;
+      }
+      return send(answer[0], answer[0] === 204 ? '' : answer[1], answer[2]);
+    }
     // ---- Bluesky
     if (p.endsWith('createSession')) {
       const b = body();
@@ -94,6 +106,7 @@ export function startDouble(port) {
       const b = body(),
         uri = `at://${b.repo}/${b.collection}/${b.rkey}`;
       S.records[uri] = { uri, cid: 'cid-' + b.rkey, record: b.record };
+      if (S.stall > 0) return void S.stall--; // accepted, but the answer never comes
       if (f && f[1].after) {
         f[1].times--;
         q.socket.destroy();
@@ -113,6 +126,7 @@ export function startDouble(port) {
     if (p.startsWith('/discord/')) {
       if (q.method === 'GET') return send(200, { id: '99', name: 'Hook', guild_id: '1', channel_id: '2' });
       S.discord.push(/name="payload_json"\r\n\r\n(.*)\r\n/.exec(buf.toString('latin1'))?.[1]);
+      if (S.stall > 0) return void S.stall--;
       if (f && f[1].after) {
         f[1].times--;
         q.socket.destroy();

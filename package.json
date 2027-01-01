@@ -4,6 +4,15 @@
   "private": true,
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muaflah786/thira.git"
+  },
+  "bugs": "https://github.com/muaflah786/thira/issues",
+  "homepage": "https://github.com/muaflah786/thira#readme",
+  "engines": {
+    "node": ">=22"
+  },
   "description": "Self-hosted social media management: plan, publish, measure and automate from one workspace.",
   "scripts": {
     "dev": "npm run build:web && npm run db:local && wrangler dev -c wrangler.dev.jsonc --port 8787",

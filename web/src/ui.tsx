@@ -271,10 +271,13 @@ export function ToastHost({ inDialog }: { inDialog?: boolean }) {
   useEffect(() => {
     const f = () => r((x) => x + 1);
     tl.add(f);
+    // Messages move between the page and an open dialog, so both redraw when one opens or closes.
+    if (inDialog) push();
     return () => {
       tl.delete(f);
+      if (inDialog) setTimeout(push);
     };
-  }, []);
+  }, [inDialog]);
   if (!inDialog && document.querySelector('dialog[open]')) return null;
   return (
     <div className="toasts" role="status" aria-live="polite">

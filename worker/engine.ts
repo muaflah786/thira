@@ -29,6 +29,8 @@ import { pollFeed, runEvergreen, runWorkflow } from './automation';
 import { stepAgentRun } from './agents';
 
 const LEASE = 5 * 6e4;
+/** How long a job may be silent before another run takes it over. Tests shorten it. */
+const lease = (env: Env) => Math.max(4000, LEASE * scale(env));
 const BACKOFF = [60, 300, 900, 3600, 7200]; // seconds
 export const backoff = (attempt: number, rnd = Math.random()) =>
   Math.round(BACKOFF[Math.min(attempt - 1, BACKOFF.length - 1)] * (0.85 + rnd * 0.3)) * 1000;
@@ -80,7 +82,7 @@ export async function claim(env: Env, lane: Lane) {
   return one(
     env,
     `UPDATE jobs SET status='running',lease_until=?,attempts=attempts+1 WHERE id=(SELECT id FROM jobs WHERE ${LANE[lane]} AND ((status='pending' AND run_at<=?) OR (status='running' AND lease_until<?)) ORDER BY run_at LIMIT 1) RETURNING *`,
-    t + LEASE,
+    t + lease(env),
     t,
     t,
   );
@@ -256,7 +258,7 @@ export async function publish(env: Env, j: any) {
       save: async () => {
         cur = 'idle';
         await run(env, "UPDATE targets SET state=?,phase='idle' WHERE id=?", JSON.stringify(state), t.id);
-        await run(env, 'UPDATE jobs SET lease_until=? WHERE id=?', now() + LEASE, j.id);
+        await run(env, 'UPDATE jobs SET lease_until=? WHERE id=?', now() + lease(env), j.id);
       },
       commit: async () => {
         const c = await one(
